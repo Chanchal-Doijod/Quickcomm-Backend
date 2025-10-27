@@ -11,6 +11,16 @@ var categoryRouter = require('./routes/category');
 var subcategoryRouter = require('./routes/subcategory');
 var brandRouter = require('./routes/brand');
 var productRouter = require('./routes/product');
+var productdetailRouter = require('./routes/productdetail');
+var productpictureRouter = require('./routes/productpictures');
+var mainbannerRouter = require('./routes/mainbanner');
+var adoffersRouter = require('./routes/adoffers');
+var bankandotheroffersRouter = require('./routes/bankandotherofers');
+var smsRouter = require('./routes/smsapi');
+
+var adminloginRouter = require('./routes/adminlogin');
+var userInterfaceRouter = require('./routes/userinterface');
+
 var app = express();
 
 // view engine setup
@@ -30,6 +40,15 @@ app.use('/category', categoryRouter);
 app.use('/subcategory', subcategoryRouter);
 app.use('/brand', brandRouter);
 app.use('/product',productRouter);
+app.use('/productdetail',productdetailRouter);
+app.use('/productpictures',productpictureRouter);
+app.use ('/mainbanner',mainbannerRouter);
+app.use('/adoffers',adoffersRouter);
+app.use('/bankandotheroffers',bankandotheroffersRouter);
+app.use('/adminlogin',adminloginRouter);
+app.use('/userinterface',userInterfaceRouter);
+app.use('/sms',smsRouter);
+
 // catch 404 and forward to error handler
 app.use(function(req, res, next) {
   next(createError(404));

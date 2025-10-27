@@ -110,25 +110,35 @@ router.get('/display_all_subcategory', function(req, res, next) {
         res.status(500).json({ message: 'Severe error on server, please contact the backend team...', status: false });
     }
 });
-
 router.get('/get_all_subcategory_by_categoryid', function(req, res, next) {
     try {
+        const categoryId = req.query.categoryid; // ✅ GET parameter
+
+        if (!categoryId) {
+            return res.status(400).json({ message: 'categoryid is required', status: false });
+        }
+
         pool.query(
-            `SELECT SC.*, (SELECT C.categoryname FROM category C WHERE C.categoryid = SC.categoryid) AS categoryname 
-             FROM subcategory SC where SC.categoryid=?`,[req.body.categoryid] ,
+            `SELECT SC.*, 
+                    C.categoryname
+             FROM subcategory SC
+             JOIN category C ON C.categoryid = SC.categoryid
+             WHERE SC.categoryid = ?`,
+            [categoryId],
             function(error, result) {
                 if (error) {
                     console.error("Database Error:", error);
-                    return res.status(500).json({ message: 'Database Error, please contact the backend team...', status: false });
+                    return res.status(500).json({ message: 'Database Error', status: false });
                 }
-                res.status(200).json({ message: 'Success...', data: result, status: true });
+                res.status(200).json({ message: 'Success', data: result, status: true });
             }
         );
     } catch (e) {
         console.error("Server Error:", e);
-        res.status(500).json({ message: 'Severe error on server, please contact the backend team...', status: false });
+        res.status(500).json({ message: 'Server Error', status: false });
     }
 });
+
 
 
 module.exports = router;
